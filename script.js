@@ -8,7 +8,7 @@ const display = (input) => {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
             input = Number(input);
-            output.textContent = input;
+            output.textContent = `Result: ${input}`;
             resolve(input);
         }, 2000)
     })
@@ -19,7 +19,7 @@ const multiply = (input) => {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
             input = input * 2;
-            output.textContent = input;
+            output.textContent = `Result: ${input}`;
             resolve(input);
         }, 2000)
     })
@@ -30,7 +30,7 @@ const subtract = (input) => {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
             input = input - 3;
-            output.textContent = input;
+            output.textContent = `Result: ${input}`;
             resolve(input);
         }, 1000)
     })
@@ -41,7 +41,7 @@ const divide = (input) => {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
             input = input / 2;
-            output.textContent = input;
+            output.textContent = `Final Result: ${input}`;
             resolve(input);
         }, 1000)
     })
