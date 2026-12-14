@@ -8,7 +8,7 @@ const display = (input) => {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
             input = Number(input);
-            output.textContent = `Result: ${input}`;
+            output.textContent = `${input}`;
             resolve(input);
         }, 2000)
     })
