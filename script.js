@@ -1,80 +1,75 @@
-
-const bnt = document.querySelector("#btn");
+const button = document.querySelector("#btn");
+const inputField = document.querySelector("#ip");
 const output = document.querySelector("#output");
 
-
-//1sec
 const display = (input) => {
-    return new Promise((resolve, reject) => {
+    return new Promise((resolve) => {
         setTimeout(() => {
-            input = Number(input);
             output.textContent = `Result: ${input}`;
             resolve(input);
-        }, 2000)
-    })
-}
+        }, 2000);
+    });
+};
 
-//2 sec
 const multiply = (input) => {
-    return new Promise((resolve, reject) => {
+    return new Promise((resolve) => {
         setTimeout(() => {
-            input = input * 2;
-            output.textContent = `Result: ${input}`;
-            resolve(input);
-        }, 2000)
-    })
-}
+            const result = input * 2;
+            output.textContent = `Result: ${result}`;
+            resolve(result);
+        }, 2000);
+    });
+};
 
-//1 sec
 const subtract = (input) => {
-    return new Promise((resolve, reject) => {
+    return new Promise((resolve) => {
         setTimeout(() => {
-            input = input - 3;
-            output.textContent = `Result: ${input}`;
-            resolve(input);
-        }, 1000)
-    })
-}
+            const result = input - 3;
+            output.textContent = `Result: ${result}`;
+            resolve(result);
+        }, 1000);
+    });
+};
 
-//1 sec
 const divide = (input) => {
-    return new Promise((resolve, reject) => {
+    return new Promise((resolve) => {
         setTimeout(() => {
-            input = input / 2;
-            output.textContent = `Result: ${input}`;
-            resolve(input);
-        }, 1000)
-    })
-}
+            const result = input / 2;
+            output.textContent = `Result: ${result}`;
+            resolve(result);
+        }, 1000);
+    });
+};
 
-//1sec
 const add = (input) => {
-    return new Promise((resolve, reject) => {
+    return new Promise((resolve) => {
         setTimeout(() => {
-            input = input + 10;
-            output.textContent = `Final Result: ${input}`;
-            resolve(input);
-        }, 1000)
-    })
-}
+            const result = input + 10;
+            output.textContent = `Final Result: ${result}`;
+            resolve(result);
+        }, 1000);
+    });
+};
 
+button.addEventListener("click", (event) => {
+    event.preventDefault();
 
-bnt.addEventListener("click", () => {
-    let input = document.querySelector("#ip").value.trim();
-    input=Number(input);
-    display(input).then((data) => {
-        console.log(data)
-        return multiply(data);
-    }).then((data) => {
-        console.log(data)
-        return subtract(data);
-    }).then((data) => {
-        console.log(data)
-        return divide(data);
-    }).then((data) => {
-        console.log(data)
-        return add(data)
-    }).catch((err) => {
-        console.log("error:", err);
-    })
-})
+    const input = Number(inputField.value.trim());
+
+    display(input)
+        .then((data) => {
+            return multiply(data);
+        })
+        .then((data) => {
+            return subtract(data);
+        })
+        .then((data) => {
+            return divide(data);
+        })
+        .then((data) => {
+            return add(data);
+        })
+        .catch((error) => {
+            console.log("error:", error);
+        });
+});
