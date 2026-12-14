@@ -7,8 +7,7 @@ const output = document.querySelector("#output");
 const display = (input) => {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
-            input = Number(input);
-            output.textContent = `${input}`;
+            output.textContent = input;
             resolve(input);
         }, 2000)
     })
@@ -19,7 +18,7 @@ const multiply = (input) => {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
             input = input * 2;
-            output.textContent = `Result: ${input}`;
+            output.textContent = input;
             resolve(input);
         }, 2000)
     })
@@ -30,7 +29,7 @@ const subtract = (input) => {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
             input = input - 3;
-            output.textContent = `Result: ${input}`;
+            output.textContent = input;
             resolve(input);
         }, 1000)
     })
@@ -41,7 +40,7 @@ const divide = (input) => {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
             input = input / 2;
-			output.textContent = `Result: ${input}`;
+            output.textContent = input;
             resolve(input);
         }, 1000)
     })
@@ -52,7 +51,7 @@ const add = (input) => {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
             input = input + 10;
-            output.textContent = `Final Result: ${input}`;;
+            output.textContent = input;
             resolve(input);
         }, 1000)
     })
@@ -60,7 +59,7 @@ const add = (input) => {
 
 
 bnt.addEventListener("click", () => {
-    let input = document.querySelector("#ip").value.trim();
+    const input = Number(document.querySelector("#ip").value.trim());
     input=Number(input);
     display(input).then((data) => {
         console.log(data)
