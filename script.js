@@ -41,7 +41,7 @@ const divide = (input) => {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
             input = input / 2;
-            output.textContent = `Final Result: ${input}`;
+			output.textContent = `Result: ${input}`;
             resolve(input);
         }, 1000)
     })
@@ -52,7 +52,7 @@ const add = (input) => {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
             input = input + 10;
-            output.textContent = input;
+            output.textContent = `Final Result: ${input}`;;
             resolve(input);
         }, 1000)
     })
